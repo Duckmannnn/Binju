@@ -14,9 +14,11 @@ Then visit `http://localhost:8000`. The layout adapts to phones and desktops.
 
 ## What this prototype does
 
-- The center screen lets you choose or take a photo, name the encounter, and save it.
+- The center screen opens a live device camera, captures a photo, or chooses one from the library. You can name and save the encounter.
 - Swipe down on the center screen, or tap the album icon, to see saved encounters.
-- Swipe sideways to reach the calendar journal on the left or the chat concept on the right.
-- Encounters are stored in this browser's `localStorage`.
+- Swipe sideways to reach the calendar journal on the left or friends and chat on the right.
+- Add local friends, select a conversation, and write messages. Encounters, friends, and messages are stored in this browser's `localStorage`.
 
-This is a web interface prototype. Chat is a local demonstration. Accounts, cloud storage, photo verification, the discovery map, and live messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and staged plan.
+Camera access requires a secure context: HTTPS or `localhost`. The browser will ask for camera permission. If access is unavailable, use the photo picker.
+
+This is a web prototype. Friends and chat work **only on this device**; they do not send invitations or messages to other people. Accounts, cloud storage, photo verification, the discovery map, and online messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and staged plan.

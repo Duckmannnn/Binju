@@ -31,6 +31,7 @@ function toast(message) {
 }
 function showPanel(index) {
   activePanel = Math.max(0, Math.min(2, index));
+  if (activePanel !== 1) window.stopBinjuCamera?.();
   panels.className = 'panels at-' + activePanel;
   navButtons.forEach((button, i) => button.classList.toggle('active', i === activePanel));
 }
@@ -44,24 +45,13 @@ function openAlbum() {
   closeSheets(); renderAlbum(); albumSheet.classList.add('open'); albumSheet.setAttribute('aria-hidden', 'false');
 }
 document.getElementById('albumPrompt').addEventListener('click', openAlbum);
-document.getElementById('galleryButton').addEventListener('click', openAlbum);
 document.getElementById('closeAlbum').addEventListener('click', closeSheets);
-document.getElementById('shutterButton').addEventListener('click', () => photoInput.click());
-document.getElementById('flipButton').addEventListener('click', () => toast('Choose a photo from your camera or library.'));
-photoInput.addEventListener('change', event => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) { toast('Please choose a photo.'); return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    selectedPhoto = String(reader.result);
-    document.getElementById('savePreview').style.backgroundImage = `url("${selectedPhoto}")`;
-    closeSheets(); saveSheet.classList.add('open'); saveSheet.setAttribute('aria-hidden', 'false');
-    document.getElementById('animalName').focus();
-  };
-  reader.readAsDataURL(file);
-  event.target.value = '';
-});
+function preparePhoto(dataUrl) {
+  selectedPhoto = dataUrl;
+  document.getElementById('savePreview').style.backgroundImage = `url("${dataUrl}")`;
+  closeSheets(); saveSheet.classList.add('open'); saveSheet.setAttribute('aria-hidden', 'false');
+  document.getElementById('animalName').focus();
+}
 document.getElementById('cancelSave').addEventListener('click', closeSheets);
 document.getElementById('confirmSave').addEventListener('click', () => {
   const name = document.getElementById('animalName').value.trim();
@@ -117,10 +107,6 @@ document.getElementById('nextMonth').addEventListener('click', () => { calendarM
 document.getElementById('exploreButton').addEventListener('click', () => toast('The discovery map is coming in a later release.'));
 document.getElementById('aboutButton').addEventListener('click', () => toast('Binju — a little place to remember the living world.'));
 document.getElementById('profileButton').addEventListener('click', () => toast('Profiles are coming in a later release.'));
-document.getElementById('chatForm').addEventListener('submit', event => {
-  event.preventDefault(); const input = document.getElementById('chatInput'); const value = input.value.trim(); if (!value) return;
-  document.getElementById('replyBubble').textContent = value; document.getElementById('chatReply').hidden = false; input.value = ''; toast('Demo message shown on this screen.');
-});
 
 let gestureStart = null;
 document.getElementById('phoneScreen').addEventListener('touchstart', event => { if (event.touches.length === 1) gestureStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }, { passive: true });

@@ -49,4 +49,4 @@ Constraints discussed: favor free services in the first month; the owner can spe
 
 ## Current repository state
 
-The current repository contains a dependency-free **web interface prototype**, not an Expo app or a connected beta. Its camera button opens the device's image picker, encounters are saved only in browser storage, and chat is a local visual demo. It does not verify photos, identify species, sync data, or display a working map. These boundaries should remain explicit until the corresponding features are implemented and tested.
+The current repository contains a dependency-free **web prototype**, not an Expo app or a connected beta. It can open a live device camera (when browser permissions and a secure context allow it), capture or choose a photo, and save encounters in browser storage. Friends and message threads also persist locally, but no friend invitation or message reaches another person. It does not verify photos, identify species, sync data, or display a working map. These boundaries should remain explicit until the corresponding features are implemented and tested.

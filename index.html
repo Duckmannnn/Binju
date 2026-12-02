@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,50,1;9..144,600,50,1;9..144,700,50,1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./features.css" />
   </head>
   <body>
     <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -57,18 +58,36 @@
                 <div class="camera-card" id="cameraCard">
                   <div class="viewfinder" id="viewfinder">
                     <svg class="bird-scene" viewBox="0 0 420 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b5bfa7"/><stop offset=".6" stop-color="#e5d9b9"/><stop offset="1" stop-color="#b8aa84"/></linearGradient><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bc8660"/><stop offset="1" stop-color="#7d5140"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="19"/></filter></defs><rect width="420" height="510" fill="url(#sky)"/><g opacity=".6" filter="url(#blur)"><circle cx="43" cy="60" r="66" fill="#f7eac8"/><circle cx="380" cy="90" r="90" fill="#7e987e"/><circle cx="90" cy="390" r="120" fill="#718b6e"/><circle cx="350" cy="395" r="100" fill="#f0d8a8"/></g><path d="M-20 454 C100 360 235 374 440 335" stroke="#634b38" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-20 445 C80 370 229 377 440 331" stroke="#8d6a47" stroke-width="11" fill="none" stroke-linecap="round"/><g fill="#667a5b" opacity=".8"><ellipse cx="55" cy="398" rx="18" ry="55" transform="rotate(-43 55 398)"/><ellipse cx="117" cy="378" rx="15" ry="45" transform="rotate(42 117 378)"/><ellipse cx="337" cy="347" rx="13" ry="45" transform="rotate(-35 337 347)"/><ellipse cx="381" cy="329" rx="12" ry="40" transform="rotate(38 381 329)"/></g><g transform="translate(115 190)"><path d="M132 136 Q186 156 212 131 Q173 150 143 117" fill="#785146"/><ellipse cx="100" cy="103" rx="92" ry="73" fill="#ae7655"/><path d="M25 97 Q73 20 132 35 Q103 88 146 125 Q69 166 25 97Z" fill="url(#wing)"/><path d="M21 110 Q80 146 144 122 Q104 171 42 143Z" fill="#ead6ae"/><circle cx="58" cy="53" r="49" fill="#a66f51"/><path d="M14 50 Q36 8 76 12 Q40 31 25 80Z" fill="#855844"/><circle cx="66" cy="50" r="4" fill="#2b271d"/><circle cx="67" cy="48" r="1.3" fill="#fff6db"/><path d="M16 60 L-18 68 L15 75Z" fill="#d2a45d"/><path d="M80 168 l-5 39 m27-38 l9 35" stroke="#5d4834" stroke-width="4" stroke-linecap="round"/><path d="M75 207 l-15 7 m15-7 l7 8 m29-11 l-13 9 m13-9 l8 5" stroke="#5d4834" stroke-width="3" stroke-linecap="round"/></g><path d="M8 110 Q69 121 93 168 M315 57 Q354 101 405 96" stroke="#637959" stroke-width="6" fill="none" opacity=".5"/></svg>
-                    <div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
+                    <video id="cameraVideo" class="camera-video" autoplay muted playsinline hidden></video><button id="startCamera" class="camera-start" type="button">Open camera</button><div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
                     <span class="viewfinder-tag">✦ &nbsp; A LITTLE ENCOUNTER</span>
                     <div class="viewfinder-note"><span>All around us,</span><br /><strong>there is so much to see.</strong></div>
                   </div>
-                  <div class="camera-controls"><button class="gallery-button" id="galleryButton" aria-label="Open album">▧</button><button class="shutter" id="shutterButton" aria-label="Take or choose a photo"><span></span></button><button class="flip-button" id="flipButton" aria-label="Photo options">⇄</button></div>
+                  <div class="camera-controls"><button class="gallery-button" id="galleryButton" aria-label="Choose a photo">▧</button><button class="shutter" id="shutterButton" aria-label="Take a photo"><span></span></button><button class="flip-button" id="flipButton" aria-label="Switch camera">⇄</button></div>
                   <input id="photoInput" type="file" accept="image/*" hidden />
                 </div>
                 <button class="swipe-prompt" id="albumPrompt"><span class="swipe-mark">⌄</span><span>Swipe down for your album</span></button>
               </section>
 
-              <section class="panel chat-panel" aria-label="Messages">
-                <div class="panel-content"><span class="section-kicker">BETTER TOGETHER</span><h2>Stories from<br /><em>the wild.</em></h2><p class="section-description">Share the moments you discover.</p><div class="chat-feature"><div class="chat-illustration">✳<span>♡</span></div><span>THE CONVERSATION CORNER</span><h3>Let’s explore<br />together.</h3><p>Send a note to a friend, or plan a visit to a new green corner.</p></div><div class="section-row"><span>MESSAGES</span><span class="little-flower">✳</span></div><div class="conversation" id="conversation"><div class="conversation-avatar">M</div><div class="conversation-copy"><strong>Maya</strong><span>That little sparrow was adorable ☺</span></div><small>09:41</small></div><div class="chat-reply" id="chatReply" hidden><span class="reply-bubble" id="replyBubble"></span></div><form id="chatForm" class="chat-form"><input id="chatInput" type="text" placeholder="Send a little note..." aria-label="Messages" maxlength="160"/><button aria-label="Send message">↗</button></form><p class="demo-hint">Preview only · messages stay on this screen</p></div>
+              <section class="panel chat-panel" aria-label="Friends and messages">
+                <div class="panel-content">
+                  <span class="section-kicker">BETTER TOGETHER</span>
+                  <h2>Good company,<br /><em>good stories.</em></h2>
+                  <p class="section-description">A little corner for your exploring friends.</p>
+                  <div class="friends-card">
+                    <div class="friends-card-heading"><span>YOUR FRIENDS</span><span>✳</span></div>
+                    <form id="friendForm" class="friend-form"><input id="friendName" type="text" maxlength="32" placeholder="Add a friend's name" aria-label="Friend's name" required /><button type="submit" aria-label="Add friend">+</button></form>
+                    <p class="demo-hint">Friends are saved on this device for now.</p>
+                    <div id="friendList" class="friend-list"></div>
+                  </div>
+                  <div class="section-row"><span>MESSAGES</span><span class="little-flower">✳</span></div>
+                  <div id="chatEmpty" class="empty-note">Add a friend to start a conversation.</div>
+                  <div id="chatThread" class="chat-thread" hidden>
+                    <div class="thread-heading"><div class="conversation-avatar" id="friendAvatar">F</div><div><strong id="chatFriendName"></strong><span>Local conversation</span></div></div>
+                    <div id="messageList" class="message-list" role="log" aria-label="Messages"></div>
+                    <form id="chatForm" class="chat-form"><input id="chatInput" type="text" placeholder="Write a message..." aria-label="Message" maxlength="500" required /><button type="submit" aria-label="Send message">↗</button></form>
+                  </div>
+                  <p class="demo-hint">Messages remain on this device. Online delivery is not connected yet.</p>
+                </div>
               </section>
             </div>
 
@@ -82,5 +101,7 @@
       </main>
     </div>
     <script src="./script.js"></script>
+    <script src="./camera.js"></script>
+    <script src="./social.js"></script>
   </body>
 </html>
