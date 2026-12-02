@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#e9dfcc" />
-    <meta name="description" content="Binju — một nơi ấm áp để lưu lại những cuộc gặp với muôn loài." />
-    <title>Binju — Nhật ký muôn loài</title>
+    <meta name="description" content="Binju — a warm place to keep your encounters with the living world." />
+    <title>Binju — A little field journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,50,1;9..144,600,50,1;9..144,700,50,1&display=swap" rel="stylesheet" />
@@ -17,68 +17,68 @@
       <aside class="intro">
         <div class="brand-lockup"><span class="brand-mark">✳</span><span>binju<span class="brand-dot">.</span></span></div>
         <div class="intro-copy">
-          <span class="eyebrow">MỘT CUỐN NHẬT KÝ NHỎ</span>
-          <h1>Mỗi cuộc gặp<br />đều <em>đáng nhớ.</em></h1>
-          <p>Gom lại những khoảnh khắc tình cờ với muôn loài. Một chiếc lá, một chú chim, hay người bạn bốn chân ở góc phố.</p>
-          <div class="intro-line"><span></span> Chậm lại một chút. Nhìn quanh nhiều hơn.</div>
+          <span class="eyebrow">A LITTLE FIELD JOURNAL</span>
+          <h1>Every encounter<br />is <em>worth keeping.</em></h1>
+          <p>Collect the little moments you share with the living world. A bird on a branch, a fox at dusk, or a four-legged friend down the street.</p>
+          <div class="intro-line"><span></span> Slow down a little. Look a little closer.</div>
         </div>
-        <div class="intro-footer">BẢN XEM TRƯỚC GIAO DIỆN <span>✦</span> 2026</div>
+        <div class="intro-footer">INTERFACE PREVIEW <span>✦</span> 2026</div>
       </aside>
 
-      <main class="phone-wrap" aria-label="Bản xem trước ứng dụng Binju">
+      <main class="phone-wrap" aria-label="Binju app preview">
         <div class="phone">
           <div class="phone-screen" id="phoneScreen">
             <div class="statusbar"><span>9:41</span><div class="status-icons"><span class="signal">▂▄▆</span><span>◕</span><span class="battery"><i></i></span></div></div>
             <header class="app-header">
-              <button class="icon-button small" id="aboutButton" aria-label="Giới thiệu Binju">✳</button>
+              <button class="icon-button small" id="aboutButton" aria-label="About Binju">✳</button>
               <div class="app-logo">binju<span>.</span></div>
-              <button class="avatar-button" id="profileButton" aria-label="Hồ sơ">B</button>
+              <button class="avatar-button" id="profileButton" aria-label="Profile">B</button>
             </header>
 
             <div class="panels" id="panels">
-              <section class="panel calendar-panel" aria-label="Nhật ký khám phá">
+              <section class="panel calendar-panel" aria-label="Discovery journal">
                 <div class="panel-content">
-                  <span class="section-kicker">GÓC KHÁM PHÁ</span>
-                  <h2>Những ngày<br /><em>mình đã gặp.</em></h2>
-                  <p class="section-description">Một chút kỷ niệm, qua từng ngày.</p>
+                  <span class="section-kicker">THE FIELD JOURNAL</span>
+                  <h2>The days<br /><em>we crossed paths.</em></h2>
+                  <p class="section-description">A small memory for every day.</p>
                   <div class="calendar-card">
-                    <div class="calendar-heading"><span id="calendarMonth"></span><div><button id="prevMonth" aria-label="Tháng trước">‹</button><button id="nextMonth" aria-label="Tháng sau">›</button></div></div>
-                    <div class="calendar-grid weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+                    <div class="calendar-heading"><span id="calendarMonth"></span><div><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+                    <div class="calendar-grid weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
                     <div class="calendar-grid dates" id="calendarDates"></div>
                   </div>
-                  <div class="section-row"><span>GẦN ĐÂY</span><span class="little-flower">✳</span></div>
+                  <div class="section-row"><span>THIS DAY</span><span class="little-flower">✳</span></div>
                   <div id="calendarEntries" class="entry-list"></div>
-                  <button class="outline-link" id="exploreButton">Bản đồ khám phá <span>↗</span></button>
+                  <button class="outline-link" id="exploreButton">Discovery map <span>↗</span></button>
                 </div>
               </section>
 
-              <section class="panel camera-panel" aria-label="Ghi lại cuộc gặp">
-                <div class="camera-top"><span class="eyebrow" id="todayLabel"></span><h2>Hôm nay, mình<br />gặp ai nhỉ?</h2><p>Những điều bé xíu cũng đáng được nhớ.</p></div>
+              <section class="panel camera-panel" aria-label="Record an encounter">
+                <div class="camera-top"><span class="eyebrow" id="todayLabel"></span><h2>Who will we<br />meet today?</h2><p>Even the tiniest moments are worth keeping.</p></div>
                 <div class="camera-card" id="cameraCard">
                   <div class="viewfinder" id="viewfinder">
                     <svg class="bird-scene" viewBox="0 0 420 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b5bfa7"/><stop offset=".6" stop-color="#e5d9b9"/><stop offset="1" stop-color="#b8aa84"/></linearGradient><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bc8660"/><stop offset="1" stop-color="#7d5140"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="19"/></filter></defs><rect width="420" height="510" fill="url(#sky)"/><g opacity=".6" filter="url(#blur)"><circle cx="43" cy="60" r="66" fill="#f7eac8"/><circle cx="380" cy="90" r="90" fill="#7e987e"/><circle cx="90" cy="390" r="120" fill="#718b6e"/><circle cx="350" cy="395" r="100" fill="#f0d8a8"/></g><path d="M-20 454 C100 360 235 374 440 335" stroke="#634b38" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-20 445 C80 370 229 377 440 331" stroke="#8d6a47" stroke-width="11" fill="none" stroke-linecap="round"/><g fill="#667a5b" opacity=".8"><ellipse cx="55" cy="398" rx="18" ry="55" transform="rotate(-43 55 398)"/><ellipse cx="117" cy="378" rx="15" ry="45" transform="rotate(42 117 378)"/><ellipse cx="337" cy="347" rx="13" ry="45" transform="rotate(-35 337 347)"/><ellipse cx="381" cy="329" rx="12" ry="40" transform="rotate(38 381 329)"/></g><g transform="translate(115 190)"><path d="M132 136 Q186 156 212 131 Q173 150 143 117" fill="#785146"/><ellipse cx="100" cy="103" rx="92" ry="73" fill="#ae7655"/><path d="M25 97 Q73 20 132 35 Q103 88 146 125 Q69 166 25 97Z" fill="url(#wing)"/><path d="M21 110 Q80 146 144 122 Q104 171 42 143Z" fill="#ead6ae"/><circle cx="58" cy="53" r="49" fill="#a66f51"/><path d="M14 50 Q36 8 76 12 Q40 31 25 80Z" fill="#855844"/><circle cx="66" cy="50" r="4" fill="#2b271d"/><circle cx="67" cy="48" r="1.3" fill="#fff6db"/><path d="M16 60 L-18 68 L15 75Z" fill="#d2a45d"/><path d="M80 168 l-5 39 m27-38 l9 35" stroke="#5d4834" stroke-width="4" stroke-linecap="round"/><path d="M75 207 l-15 7 m15-7 l7 8 m29-11 l-13 9 m13-9 l8 5" stroke="#5d4834" stroke-width="3" stroke-linecap="round"/></g><path d="M8 110 Q69 121 93 168 M315 57 Q354 101 405 96" stroke="#637959" stroke-width="6" fill="none" opacity=".5"/></svg>
                     <div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
-                    <span class="viewfinder-tag">✦ &nbsp; MỘT CUỘC GẶP NHỎ</span>
-                    <div class="viewfinder-note"><span>Ở quanh ta,</span><br /><strong>có thật nhiều điều hay.</strong></div>
+                    <span class="viewfinder-tag">✦ &nbsp; A LITTLE ENCOUNTER</span>
+                    <div class="viewfinder-note"><span>All around us,</span><br /><strong>there is so much to see.</strong></div>
                   </div>
-                  <div class="camera-controls"><button class="gallery-button" id="galleryButton" aria-label="Mở album">▧</button><button class="shutter" id="shutterButton" aria-label="Chụp hoặc chọn ảnh"><span></span></button><button class="flip-button" id="flipButton" aria-label="Đổi camera">⇄</button></div>
+                  <div class="camera-controls"><button class="gallery-button" id="galleryButton" aria-label="Open album">▧</button><button class="shutter" id="shutterButton" aria-label="Take or choose a photo"><span></span></button><button class="flip-button" id="flipButton" aria-label="Photo options">⇄</button></div>
                   <input id="photoInput" type="file" accept="image/*" hidden />
                 </div>
-                <button class="swipe-prompt" id="albumPrompt"><span class="swipe-mark">⌄</span><span>Vuốt xuống để xem album</span></button>
+                <button class="swipe-prompt" id="albumPrompt"><span class="swipe-mark">⌄</span><span>Swipe down for your album</span></button>
               </section>
 
-              <section class="panel chat-panel" aria-label="Tin nhắn">
-                <div class="panel-content"><span class="section-kicker">GẦN NHAU HƠN</span><h2>Chuyện kể<br /><em>muôn loài.</em></h2><p class="section-description">Kể nhau nghe về những cuộc gặp.</p><div class="chat-feature"><div class="chat-illustration">✳<span>♡</span></div><span>GÓC TRÒ CHUYỆN</span><h3>Đi khám phá<br />cùng nhau nhé.</h3><p>Gửi một lời nhắn cho bạn bè, hoặc rủ nhau tìm một góc xanh mới.</p></div><div class="section-row"><span>TIN NHẮN</span><span class="little-flower">✳</span></div><div class="conversation" id="conversation"><div class="conversation-avatar">M</div><div class="conversation-copy"><strong>Minh Anh</strong><span>Chim sẻ hôm nay dễ thương quá ☺</span></div><small>09:41</small></div><div class="chat-reply" id="chatReply" hidden><span class="reply-bubble" id="replyBubble"></span></div><form id="chatForm" class="chat-form"><input id="chatInput" type="text" placeholder="Nhắn một lời thật dễ thương..." aria-label="Tin nhắn" maxlength="160"/><button aria-label="Gửi tin nhắn">↗</button></form><p class="demo-hint">Bản xem trước · tin nhắn chỉ lưu trên máy này</p></div>
+              <section class="panel chat-panel" aria-label="Messages">
+                <div class="panel-content"><span class="section-kicker">BETTER TOGETHER</span><h2>Stories from<br /><em>the wild.</em></h2><p class="section-description">Share the moments you discover.</p><div class="chat-feature"><div class="chat-illustration">✳<span>♡</span></div><span>THE CONVERSATION CORNER</span><h3>Let’s explore<br />together.</h3><p>Send a note to a friend, or plan a visit to a new green corner.</p></div><div class="section-row"><span>MESSAGES</span><span class="little-flower">✳</span></div><div class="conversation" id="conversation"><div class="conversation-avatar">M</div><div class="conversation-copy"><strong>Maya</strong><span>That little sparrow was adorable ☺</span></div><small>09:41</small></div><div class="chat-reply" id="chatReply" hidden><span class="reply-bubble" id="replyBubble"></span></div><form id="chatForm" class="chat-form"><input id="chatInput" type="text" placeholder="Send a little note..." aria-label="Messages" maxlength="160"/><button aria-label="Send message">↗</button></form><p class="demo-hint">Preview only · messages stay on this screen</p></div>
               </section>
             </div>
 
-            <div class="album-sheet" id="albumSheet" aria-hidden="true"><div class="sheet-handle"></div><div class="sheet-header"><div><span class="section-kicker">CHIẾC HỘP KỶ NIỆM</span><h2>Album của mình<span>.</span></h2></div><button id="closeAlbum" aria-label="Đóng album">×</button></div><p>Lưu lại những cuộc gặp để mỗi lần xem lại đều thấy vui.</p><div id="albumItems" class="album-items"></div></div>
-            <div class="save-sheet" id="saveSheet" aria-hidden="true"><div class="sheet-handle"></div><div class="save-preview" id="savePreview"></div><div class="save-body"><span class="section-kicker">MỘT CUỘC GẶP MỚI</span><h2>Đặt tên cho<br />khoảnh khắc này.</h2><label for="animalName">Mình đã gặp...</label><input id="animalName" type="text" placeholder="Ví dụ: chú mèo ở đầu hẻm" maxlength="60"/><label for="encounterType">Đây là</label><select id="encounterType"><option value="Hoang dã">Động vật hoang dã</option><option value="Thú cưng">Thú cưng</option><option value="Sở thú">Động vật sở thú</option></select><div class="save-actions"><button id="cancelSave" class="secondary-button">Để sau</button><button id="confirmSave" class="primary-button">Lưu cuộc gặp ↗</button></div></div></div>
-            <nav class="bottom-nav" aria-label="Điều hướng chính"><button data-panel="0" aria-label="Nhật ký"><span class="nav-icon">▦</span><span>Nhật ký</span></button><button data-panel="1" class="active" aria-label="Chụp"><span class="nav-icon">◎</span><span>Ghi lại</span></button><button data-panel="2" aria-label="Chat"><span class="nav-icon">♡</span><span>Trò chuyện</span></button></nav>
+            <div class="album-sheet" id="albumSheet" aria-hidden="true"><div class="sheet-handle"></div><div class="sheet-header"><div><span class="section-kicker">THE MEMORY BOX</span><h2>My album<span>.</span></h2></div><button id="closeAlbum" aria-label="Close album">×</button></div><p>Keep your encounters close, and let them make you smile again.</p><div id="albumItems" class="album-items"></div></div>
+            <div class="save-sheet" id="saveSheet" aria-hidden="true"><div class="sheet-handle"></div><div class="save-preview" id="savePreview"></div><div class="save-body"><span class="section-kicker">A NEW ENCOUNTER</span><h2>Give this moment<br />a name.</h2><label for="animalName">I met...</label><input id="animalName" type="text" placeholder="For example: the cat by the gate" maxlength="60"/><label for="encounterType">This is a</label><select id="encounterType"><option value="Wildlife">Wild animal</option><option value="Pet">Pet</option><option value="Zoo animal">Zoo animal</option></select><div class="save-actions"><button id="cancelSave" class="secondary-button">Maybe later</button><button id="confirmSave" class="primary-button">Save encounter ↗</button></div></div></div>
+            <nav class="bottom-nav" aria-label="Main navigation"><button data-panel="0" aria-label="Journal"><span class="nav-icon">▦</span><span>Journal</span></button><button data-panel="1" class="active" aria-label="Capture"><span class="nav-icon">◎</span><span>Capture</span></button><button data-panel="2" aria-label="Chat"><span class="nav-icon">♡</span><span>Chat</span></button></nav>
             <div class="toast" id="toast" role="status" aria-live="polite"></div>
           </div>
         </div>
-        <div class="under-phone">← nhật ký <span>vuốt để khám phá</span> trò chuyện →</div>
+        <div class="under-phone">← journal <span>swipe to explore</span> chat →</div>
       </main>
     </div>
     <script src="./script.js"></script>

@@ -7,7 +7,9 @@ const albumItems = document.getElementById('albumItems');
 const calendarDates = document.getElementById('calendarDates');
 const calendarEntries = document.getElementById('calendarEntries');
 const dateNow = new Date();
-document.getElementById('todayLabel').textContent = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: '2-digit', month: 'long' }).format(dateNow).toLocaleUpperCase('vi-VN');
+document.getElementById('todayLabel').textContent = new Intl.DateTimeFormat('en-US', { weekday: 'long', day: '2-digit', month: 'long' }).format(dateNow).toUpperCase();
+const typeLabels = { 'Hoang dã': 'Wildlife', 'Thú cưng': 'Pet', 'Sở thú': 'Zoo animal' };
+function displayType(type) { return typeLabels[type] || type; }
 let activePanel = 1;
 let selectedPhoto = '';
 let calendarMonth = new Date(dateNow.getFullYear(), dateNow.getMonth(), 1);
@@ -45,11 +47,11 @@ document.getElementById('albumPrompt').addEventListener('click', openAlbum);
 document.getElementById('galleryButton').addEventListener('click', openAlbum);
 document.getElementById('closeAlbum').addEventListener('click', closeSheets);
 document.getElementById('shutterButton').addEventListener('click', () => photoInput.click());
-document.getElementById('flipButton').addEventListener('click', () => toast('Bạn có thể chọn ảnh từ camera hoặc thư viện của máy.'));
+document.getElementById('flipButton').addEventListener('click', () => toast('Choose a photo from your camera or library.'));
 photoInput.addEventListener('change', event => {
   const file = event.target.files?.[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) { toast('Hãy chọn một tấm ảnh nhé.'); return; }
+  if (!file.type.startsWith('image/')) { toast('Please choose a photo.'); return; }
   const reader = new FileReader();
   reader.onload = () => {
     selectedPhoto = String(reader.result);
@@ -63,26 +65,26 @@ photoInput.addEventListener('change', event => {
 document.getElementById('cancelSave').addEventListener('click', closeSheets);
 document.getElementById('confirmSave').addEventListener('click', () => {
   const name = document.getElementById('animalName').value.trim();
-  if (!name) { document.getElementById('animalName').focus(); toast('Đặt một cái tên cho cuộc gặp nhé.'); return; }
+  if (!name) { document.getElementById('animalName').focus(); toast('Give this encounter a name.'); return; }
   entries.unshift({ id: Date.now(), name, type: document.getElementById('encounterType').value, date: new Date().toISOString(), photo: selectedPhoto });
-  if (!saveEntries()) { entries.shift(); toast('Ảnh hơi lớn, máy chưa lưu được. Thử ảnh nhỏ hơn nhé.'); return; }
-  selectedPhoto = ''; document.getElementById('animalName').value = ''; closeSheets(); renderAlbum(); renderCalendar(); toast('Đã cất cuộc gặp vào album của mình ✦');
+  if (!saveEntries()) { entries.shift(); toast('This photo is too large to save here. Try a smaller one.'); return; }
+  selectedPhoto = ''; document.getElementById('animalName').value = ''; closeSheets(); renderAlbum(); renderCalendar(); toast('Encounter tucked away in your album ✦');
 });
 function renderAlbum() {
   albumItems.replaceChildren();
   if (!entries.length) {
-    const empty = document.createElement('p'); empty.className = 'empty-note'; empty.textContent = 'Album còn trống. Bấm nút chụp để bắt đầu một kỷ niệm mới nhé.'; albumItems.append(empty); return;
+    const empty = document.createElement('p'); empty.className = 'empty-note'; empty.textContent = 'Your album is still empty. Tap the shutter to begin a new memory.'; albumItems.append(empty); return;
   }
   entries.forEach(entry => {
     const card = document.createElement('article'); card.className = 'album-item';
     const img = document.createElement('img'); img.src = entry.photo; img.alt = entry.name;
     const copy = document.createElement('div'); const title = document.createElement('strong'); title.textContent = entry.name;
-    const meta = document.createElement('span'); meta.textContent = `${entry.type} · ${new Date(entry.date).toLocaleDateString('vi-VN')}`;
+    const meta = document.createElement('span'); meta.textContent = `${displayType(entry.type)} · ${new Date(entry.date).toLocaleDateString('en-US')}`;
     copy.append(title, meta); card.append(img, copy); albumItems.append(card);
   });
 }
 function renderCalendar() {
-  document.getElementById('calendarMonth').textContent = new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric' }).format(calendarMonth);
+  document.getElementById('calendarMonth').textContent = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(calendarMonth);
   calendarDates.replaceChildren();
   const year = calendarMonth.getFullYear(), month = calendarMonth.getMonth();
   const firstOffset = (new Date(year, month, 1).getDay() + 6) % 7;
@@ -93,31 +95,31 @@ function renderCalendar() {
     if (date.toDateString() === dateNow.toDateString()) button.classList.add('today');
     if (date.toDateString() === selectedDate) button.classList.add('selected');
     if (entries.some(e => new Date(e.date).toDateString() === date.toDateString())) button.classList.add('has-entry');
-    button.setAttribute('aria-label', date.toLocaleDateString('vi-VN'));
+    button.setAttribute('aria-label', date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
     button.addEventListener('click', () => { selectedDate = date.toDateString(); renderCalendar(); });
     calendarDates.append(button);
   }
   calendarEntries.replaceChildren();
   const filtered = entries.filter(entry => new Date(entry.date).toDateString() === selectedDate);
   if (!filtered.length) {
-    const empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = 'Ngày này chưa có cuộc gặp nào. Biết đâu ngày mai sẽ có?'; calendarEntries.append(empty); return;
+    const empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = 'No encounters on this day yet. Maybe tomorrow?'; calendarEntries.append(empty); return;
   }
   filtered.forEach(entry => {
     const card = document.createElement('div'); card.className = 'entry-card';
-    const emoji = document.createElement('div'); emoji.className = 'entry-emoji'; emoji.textContent = entry.type === 'Thú cưng' ? '🐾' : '🍃';
+    const emoji = document.createElement('div'); emoji.className = 'entry-emoji'; emoji.textContent = ['Pet', 'Thú cưng'].includes(entry.type) ? '🐾' : '🍃';
     const copy = document.createElement('div'); const title = document.createElement('strong'); title.textContent = entry.name;
-    const meta = document.createElement('span'); meta.textContent = `${entry.type} · ${new Date(entry.date).toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'})}`;
+    const meta = document.createElement('span'); meta.textContent = `${displayType(entry.type)} · ${new Date(entry.date).toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'})}`;
     copy.append(title, meta); card.append(emoji, copy); calendarEntries.append(card);
   });
 }
 document.getElementById('prevMonth').addEventListener('click', () => { calendarMonth.setMonth(calendarMonth.getMonth() - 1); renderCalendar(); });
 document.getElementById('nextMonth').addEventListener('click', () => { calendarMonth.setMonth(calendarMonth.getMonth() + 1); renderCalendar(); });
-document.getElementById('exploreButton').addEventListener('click', () => toast('Bản đồ khám phá sẽ có ở chặng tiếp theo.'));
-document.getElementById('aboutButton').addEventListener('click', () => toast('Binju — một nơi nhỏ để nhớ về muôn loài.'));
-document.getElementById('profileButton').addEventListener('click', () => toast('Hồ sơ cá nhân sẽ có ở chặng tiếp theo.'));
+document.getElementById('exploreButton').addEventListener('click', () => toast('The discovery map is coming in a later release.'));
+document.getElementById('aboutButton').addEventListener('click', () => toast('Binju — a little place to remember the living world.'));
+document.getElementById('profileButton').addEventListener('click', () => toast('Profiles are coming in a later release.'));
 document.getElementById('chatForm').addEventListener('submit', event => {
   event.preventDefault(); const input = document.getElementById('chatInput'); const value = input.value.trim(); if (!value) return;
-  document.getElementById('replyBubble').textContent = value; document.getElementById('chatReply').hidden = false; input.value = ''; toast('Đã lưu lời nhắn mẫu trên màn hình này.');
+  document.getElementById('replyBubble').textContent = value; document.getElementById('chatReply').hidden = false; input.value = ''; toast('Demo message shown on this screen.');
 });
 
 let gestureStart = null;

@@ -1,22 +1,22 @@
 # Binju
 
-Bản xem trước giao diện cho nhật ký ghi lại những cuộc gặp với động vật. Thiết kế hướng tới cảm giác mộc mạc, ấm áp và nhẹ nhàng.
+A warm, nostalgic interface prototype for recording encounters with animals and the places where they happen.
 
-## Chạy thử
+## Run locally
 
-Mở `index.html` trong trình duyệt, hoặc chạy máy chủ tĩnh:
+Open `index.html` in a browser, or start a static server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Sau đó mở `http://localhost:8000`. Giao diện đáp ứng màn hình điện thoại và máy tính.
+Then visit `http://localhost:8000`. The layout adapts to phones and desktops.
 
-## Bản đầu có gì
+## What this prototype does
 
-- Màn ghi nhận ở giữa; chạm nút chụp để chọn ảnh từ camera hoặc thư viện, đặt tên và lưu cuộc gặp.
-- Vuốt xuống ở màn giữa hoặc chạm biểu tượng album để xem ảnh đã lưu.
-- Vuốt ngang để sang nhật ký dạng lịch bên trái hoặc màn trò chuyện bên phải.
-- Dữ liệu cuộc gặp lưu cục bộ trong trình duyệt bằng `localStorage`.
+- The center screen lets you choose or take a photo, name the encounter, and save it.
+- Swipe down on the center screen, or tap the album icon, to see saved encounters.
+- Swipe sideways to reach the calendar journal on the left or the chat concept on the right.
+- Encounters are stored in this browser's `localStorage`.
 
-Đây là bản giao diện. Chat chỉ là bản xem trước cục bộ; bản đồ, tài khoản, xác minh ảnh và đồng bộ dữ liệu chưa được kết nối. Giao diện có thể làm nền để chuyển sang React Native + Expo khi xây ứng dụng điện thoại.
+This is a web interface prototype. Chat is a local demonstration. Accounts, cloud storage, photo verification, the discovery map, and live messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and staged plan.
