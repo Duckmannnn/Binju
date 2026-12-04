@@ -49,8 +49,8 @@ document.getElementById('closeAlbum').addEventListener('click', closeSheets);
 function preparePhoto(dataUrl) {
   selectedPhoto = dataUrl;
   document.getElementById('savePreview').style.backgroundImage = `url("${dataUrl}")`;
+  document.getElementById('phoneScreen').scrollTop = 0;
   closeSheets(); saveSheet.classList.add('open'); saveSheet.setAttribute('aria-hidden', 'false');
-  document.getElementById('animalName').focus();
 }
 document.getElementById('cancelSave').addEventListener('click', closeSheets);
 document.getElementById('confirmSave').addEventListener('click', () => {

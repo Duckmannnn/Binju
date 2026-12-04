@@ -21,4 +21,4 @@ Then visit `http://localhost:8000`. The layout adapts to phones and desktops.
 
 Camera access requires a secure context: HTTPS or `localhost`. The browser will ask for camera permission. If access is unavailable, use the photo picker.
 
-This is a web prototype. Friends and chat work **only on this device**; they do not send invitations or messages to other people. Accounts, cloud storage, photo verification, the discovery map, and online messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and staged plan.
+This is a web prototype. Friends and chat work **only on this device**; they do not send invitations or messages to other people. Accounts, cloud storage, photo verification, the discovery map, and online messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and [ARCHITECTURE.md](ARCHITECTURE.md) for the next build.
