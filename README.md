@@ -1,24 +1,43 @@
 # Binju
 
-A warm, nostalgic interface prototype for recording encounters with animals and the places where they happen.
+A camera-first mobile journal for animal encounters, built with Expo, React Native, TypeScript and Supabase.
+
+## Start here
+
+1. [Run the app](apps/mobile/README.md)
+2. [Read one feature at a time](docs/READING_GUIDE.md)
+3. [Understand the architecture](docs/ARCHITECTURE.md)
+4. [Review what works and what remains](docs/STATUS.md)
+5. [Review the database setup](supabase/README.md)
 
 ## Run locally
 
-Open `index.html` in a browser, or start a static server:
+Run these commands from the repository root.
 
 ```sh
-python3 -m http.server 8000
+cd apps/mobile
+npm install
+npm start
 ```
 
-Then visit `http://localhost:8000`. The layout adapts to phones and desktops.
+Keep the terminal running. Open Expo Go on a phone connected to the same Wi-Fi and scan the QR code. Press `r` in the terminal to reload.
 
-## What this prototype does
+An existing `.env.local` can be retained. For a new checkout, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and fill in the project's URL and publishable key. Never add a service-role key, database password or signing secret to the app.
 
-- The center screen opens a live device camera, captures a photo, or chooses one from the library. You can name and save the encounter.
-- Swipe down on the center screen, or tap the album icon, to see saved encounters.
-- Swipe sideways to reach the calendar journal on the left or friends and chat on the right.
-- Add local friends, select a conversation, and write messages. Encounters, friends, and messages are stored in this browser's `localStorage`.
+## Repository map
 
-Camera access requires a secure context: HTTPS or `localhost`. The browser will ask for camera permission. If access is unavailable, use the photo picker.
+| Path | Purpose |
+| --- | --- |
+| `apps/mobile/src/app/` | Expo Router entry points and navigation |
+| `apps/mobile/src/features/` | Account, capture, encounters, journal, friends and chat |
+| `apps/mobile/src/shared/` | Theme, icons and Supabase connection |
+| `apps/mobile/tests/` | Small automated checks |
+| `supabase/migrations/` | Ordered SQL changes, constraints, indexes and access policies |
+| `supabase/tests/` | Isolated PostgreSQL policy tests |
+| `supabase/email-templates/` | Proposed recovery email template |
+| `docs/` | Current architecture, reading guide and status |
+| `docs/archive/` | Historical planning documents, superseded by current docs |
 
-This is a web prototype. Friends and chat work **only on this device**; they do not send invitations or messages to other people. Accounts, cloud storage, photo verification, the discovery map, and online messaging are not connected yet. See [PRODUCT_VISION.md](PRODUCT_VISION.md) for the full idea and [ARCHITECTURE.md](ARCHITECTURE.md) for the next build.
+The original HTML/CSS/JavaScript website source has been removed. Expo's web target remains available for development checks. It is generated from the mobile app. Removing the old source does not modify the previously deployed Vercel website or erase browser data. See [the legacy notes](docs/STATUS.md#legacy-website-and-data) before changing that deployment.
+
+Changes remain local until a commit, push or deployment is explicitly requested.
